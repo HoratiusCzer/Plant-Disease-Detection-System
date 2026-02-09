@@ -3,90 +3,1306 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plant Disease Recognition</title>
-    <link rel="icon" href="../static/images/logo.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="../static/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../static/css/style.css">
+    <title>Plant Disease Recognition - AI-Powered Plant Health Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        /* Professional Navigation Bar */
+        .navbar {
+            background: #1e7e34;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-container {
+            background: #1e7e34;
+            padding: 15px 0;
+        }
+        
+        .navbar-brand-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-container {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .logo-container img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+        
+        .brand-text {
+            color: white;
+        }
+        
+        .brand-text h4 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .brand-text p {
+            margin: 0;
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+        
+        .navbar .nav-link {
+            color: rgba(255, 255, 255, 0.95) !important;
+            font-weight: 500;
+            padding: 10px 15px !important;
+            transition: all 0.2s;
+        }
+        
+        .navbar .nav-link:hover {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c5aa0 !important;
+            text-decoration: none;
+            letter-spacing: -0.3px;
+        }
+        
+        .navbar-brand i {
+            color: #2c5aa0;
+            margin-right: 8px;
+        }
+        
+        .nav-link {
+            color: #495057 !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: #2c5aa0 !important;
+        }
+        
+        .btn-primary-custom {
+            background: #1e7e34;
+            border: none;
+            padding: 8px 20px;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            color: white;
+        }
+        
+        .btn-primary-custom:hover {
+            background: #155724;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+            color: white;
+        }
+        
+        /* Notice Bar */
+        .notice-bar {
+            background: #28a745;
+            color: white;
+            padding: 12px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .notice-bar-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .notice-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .notice-marquee {
+            flex: 1;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .notice-marquee-content {
+            display: inline-block;
+            animation: scroll 30s linear infinite;
+            padding-left: 100%;
+        }
+        
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .notice-marquee-content span {
+            margin: 0 20px;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(180deg, #1e7e34 0%, #28a745 50%, #34ce57 100%);
+            color: white;
+            padding: 80px 0 60px;
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/><line x1="0" y1="50" x2="100" y2="50" stroke="rgba(255,255,255,0.05)" stroke-width="1"/><line x1="50" y1="0" x2="50" y2="100" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.4;
+        }
+        
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path fill="rgba(255,255,255,0.1)" d="M0,0 Q300,60 600,30 T1200,0 L1200,120 L0,120 Z"/></svg>') repeat-x;
+            background-size: 1200px 120px;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .hero-image-container {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero-image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero-text-container {
+            flex: 1;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        
+        .hero-description {
+            font-size: 1rem;
+            opacity: 0.95;
+            line-height: 1.7;
+            color: #e8f5e9;
+            margin-bottom: 30px;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Main Content Section */
+        .main-content-section {
+            padding: 80px 0;
+            background: #ffffff;
+        }
+        
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 12px;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+        
+        .section-subtitle {
+            font-size: 1rem;
+            color: #6b7280;
+            text-align: center;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        /* Upload Card */
+        .upload-card {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+            padding: 50px;
+            margin: 40px auto;
+            max-width: 900px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+            border-color: #d1d5db;
+        }
+        
+        .upload-area {
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            padding: 60px 40px;
+            text-align: center;
+            background: #f9fafb;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .upload-area:hover {
+            border-color: #1e7e34;
+            background: #f0f9f2;
+        }
+        
+        .upload-area.dragover {
+            border-color: #1e7e34;
+            background: #e8f5e9;
+            border-style: solid;
+        }
+        
+        .upload-icon {
+            font-size: 4rem;
+            color: #1e7e34;
+            margin-bottom: 20px;
+        }
+        
+        .file-input-label {
+            display: inline-block;
+            padding: 12px 32px;
+            background: #1e7e34;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .file-input-label:hover {
+            background: #155724;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+        
+        .file-input-label:active {
+            transform: translateY(1px);
+        }
+        
+        .analyze-btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            background: #28a745;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            margin-top: 25px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s ease;
+        }
+        
+        .analyze-btn:hover:not(:disabled) {
+            background: #218838;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+        
+        .analyze-btn:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+        
+        .selected-file {
+            margin-top: 20px;
+            padding: 14px 20px;
+            background: #f0f9ff;
+            border-radius: 6px;
+            display: none;
+            border-left: 4px solid #2c5aa0;
+            border: 1px solid #e5e7eb;
+            border-left: 4px solid #2c5aa0;
+        }
+        
+        .selected-file.show {
+            display: block;
+        }
+        
+        /* Features Section */
+        .features-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .feature-card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 40px 30px;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .feature-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+            border-color: #d1d5db;
+            transform: translateY(-2px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: #1e7e34;
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .feature-description {
+            color: #6c757d;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* Results Section */
+        .results-section {
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+        
+        .results-card {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .results-header {
+            background: #1e7e34;
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        .results-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        
+        .results-body {
+            padding: 40px;
+        }
+        
+        .disease-info-card {
+            line-height: 1.8;
+            background: #f9fafb;
+            border-left: 4px solid #1e7e34;
+            border-radius: 6px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #e5e7eb;
+            border-left: 4px solid #1e7e34;
+        }
+        
+        .disease-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1e7e34;
+            margin-bottom: 20px;
+            padding-right: 120px; /* Make room for translation button */
+        }
+        
+        #translateBtn {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            z-index: 10;
+            background: white;
+            border: 2px solid #1e7e34;
+            color: #1e7e34;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        #translateBtn:hover {
+            background: #1e7e34;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(30, 126, 52, 0.3);
+        }
+        
+        .disease-detail {
+            margin-bottom: 18px;
+        }
+        
+        .disease-detail strong {
+            color: #2c3e50;
+            font-size: 1rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .prediction-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.2s ease;
+        }
+        
+        .prediction-card:hover {
+            border-color: #1e7e34;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .model-badge {
+            font-size: 0.85em;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .cnn-badge { background: #007bff; color: white; }
+        .knn-badge { background: #28a745; color: white; }
+        .rf-badge { background: #fd7e14; color: white; }
+        .svm-badge { background: #6f42c1; color: white; }
+        
+        .confidence-bar {
+            height: 8px;
+            background-color: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+        
+        .confidence-fill {
+            height: 100%;
+            background: #28a745;
+            transition: width 0.8s ease;
+            border-radius: 4px;
+        }
+        
+        .error-alert {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.1);
+            border-left: 5px solid #dc3545;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #1f2937;
+            color: #d1d5db;
+            padding: 50px 0 30px;
+            margin-top: 80px;
+            border-top: 1px solid #374151;
+        }
+        
+        .footer h5 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer a:hover {
+            color: #ffffff;
+        }
+        
+        /* Loading Animation */
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .fa-spinner {
+            animation: spin 1s linear infinite;
+        }
+        
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-description {
+                font-size: 1rem;
+            }
+            
+            .upload-card {
+                padding: 35px 25px;
+                border-radius: 20px;
+            }
+            
+            .upload-area {
+                padding: 50px 25px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .feature-card {
+                margin-bottom: 20px;
+            }
+            
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .hero-text-container,
+            .hero-image-container {
+                flex: 1;
+                width: 100%;
+            }
+            
+        }
+    </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
-        <div class="container-fluid">
-          <a class="navbar-brand" href="#">
-            <img src="../static/images/logo.svg" alt="" width="30" height="24" class="d-inline-block align-text-top">
-            PHASAL
-          </a>
-          <!-- <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav">
-              <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#">Home</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">Features</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#">Pricing</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link disabled" aria-disabled="true">Disabled</a>
-              </li>
-            </ul>
-          </div> -->
-        </div>
-      </nav>
-      <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-inner " >
-            <div class="carousel-item active">
-              <div class="carousel-text-wrapper">
-                <h1 class="carousel-text-title">Plant Disease Recognition</h1>
-                <div class="form-box">
-                  <form action="/upload/" method = "POST" enctype="multipart/form-data">
-                    <h1>Upload Image</h1>
-                    <div class="input-box d-flex">
-                      <input type="file"  accept="image/png, image/jpeg"  name="img" required>
+    <!-- Professional Navigation Bar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="navbar-container">
+            <div class="container">
+                <div class="navbar-brand-section">
+                    <div class="logo-container">
+                        <!-- Add your logo image here -->
+                        <i class="fas fa-leaf" style="font-size: 2rem; color: #1e7e34;"></i>
+                        <!-- <img src="/static/images/logo.png" alt="Logo"> -->
                     </div>
-                    <div class="input-box d-flex">
-                      <button type="submit" class="btn btn-success m-auto">Upload</button>
+                    <div class="brand-text">
+                        <h4>किसान</h4>
+                        <p>AI-Powered Agricultural Health System</p>
                     </div>
-                  </form>
-                  {% if result %}
-                  <div class="result-container">
-                    <div class="result-box">
-                      <div class="result-img-container">
-                        <!-- <img src="../static/images/Apple_tree_leaf.jpg" alt="uploaded image" class="result-image"> -->
-                        <img src="{{imagepath}}" alt="uploaded image" class="result-image">
-                      </div>
-                      <div class="result-text">
-                        <h3>                   
-                          {{prediction['name']}}
-                        </h3>
-                        <p>
-                          {{prediction['cause']}}
-                        </p>
-                        <p>
-                          {{prediction['cure']}}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                {% endif %}
                 </div>
-                
-                
-                <!-- <div class="m-auto text-center">
-                  <h1>फसल karo Hustle नहीं</h1>
-                  <h3 class="hero-subhead">Lorem ipsum dolor sit amet, consectetur adipiscing elit,</h3>
-                </div> -->
-              </div>
-              
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border-color: rgba(255,255,255,0.5);">
+                    <span class="navbar-toggler-icon" style="background-image: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 30 30\"><path stroke=\"rgba(255,255,255,1)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-miterlimit=\"10\" d=\"M4 7h22M4 15h22M4 23h22\"/></svg>');"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('home') }}">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#featuresSection">Services</a>
+                        </li>
+                        {% if user %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('history') }}">History</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user"></i> {{ user.username }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{{ url_for('history') }}"><i class="fas fa-history"></i> Prediction History</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                            </ul>
+                        </li>
+                        {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ url_for('register') }}" class="btn btn-primary-custom text-white">Sign Up</a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
             </div>
-           
         </div>
-       
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text-container">
+                    <h1 class="hero-title">Smart Farming Starts Here</h1>
+                    <p class="hero-subtitle">Instant Plant Disease Detection with AI</p>
+                    <p class="hero-description">
+                        Upload a photo, get instant diagnosis. Protect your crops with accurate disease detection and expert treatment advice.
+                    </p>
+                    <div class="hero-badge">
+                        <i class="fas fa-shield-alt"></i> Trusted by Farmers Nationwide
+                    </div>
+                </div>
+                <div class="hero-image-container">
+                    <!-- Add professional image here - e.g., farmer with crops, agricultural technology, etc. -->
+                    <div style="background: rgba(255,255,255,0.1); border-radius: 12px; padding: 40px; backdrop-filter: blur(10px);">
+                        <i class="fas fa-seedling" style="font-size: 8rem; color: rgba(255,255,255,0.3);"></i>
+                        <!-- Replace above with: <img src="/static/images/hero-farming.jpg" alt="Smart Farming"> -->
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-      <script src="../static/js/bootstrap.bundle.min.js"></script>
+    </section>
+
+    <!-- Main Content Section -->
+    <section class="main-content-section">
+        <div class="container">
+            <h2 class="section-title">Upload & Analyze</h2>
+            <p class="section-subtitle">Upload a plant leaf image to receive instant, accurate disease diagnosis</p>
+            
+            <div class="upload-card">
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h4 style="color: #2c3e50; margin-bottom: 15px; font-weight: 600;">Upload Plant Leaf Image</h4>
+                        <p style="color: #6c757d; margin-bottom: 25px;">Drag and drop your image here or click to browse</p>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="imageFile" name="file" accept="image/*" style="position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;">
+                            <label for="imageFile" class="file-input-label">
+                                <i class="fas fa-folder-open"></i> Choose File
+                            </label>
+                        </div>
+                    </div>
+                    <div class="selected-file" id="selectedFile">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <strong>Selected:</strong> <span id="fileName"></span>
+                    </div>
+                    <button type="submit" class="analyze-btn" id="analyzeButton">
+                        <span id="submitText"><i class="fas fa-search"></i> Analyze Image</span>
+                        <span id="loadingText" style="display: none;"><i class="fas fa-spinner fa-spin"></i> Processing...</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="featuresSection">
+        <div class="container">
+            <h2 class="section-title">Why Choose किसान?</h2>
+            <p class="section-subtitle">Enterprise-grade technology for agricultural professionals</p>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                        <div class="feature-title">Advanced AI Technology</div>
+                        <div class="feature-description">State-of-the-art CNN and ensemble ML models trained on extensive datasets for maximum accuracy</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                        <div class="feature-title">Real-Time Analysis</div>
+                        <div class="feature-description">Get instant results with comprehensive disease information and actionable treatment recommendations</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="feature-title">Secure & Reliable</div>
+                        <div class="feature-description">Enterprise-level security with encrypted data storage and comprehensive prediction history tracking</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <div id="resultsSection" style="display: none;" class="results-section">
+        <div class="container">
+            <div class="results-card">
+                <div class="results-header">
+                    <h3><i class="fas fa-check-circle"></i> Analysis Results</h3>
+                </div>
+                <div class="results-body">
+                    <div class="image-preview-container text-center mb-4">
+                        <img id="imagePreview" class="img-fluid rounded shadow" style="max-height: 400px; display: none;" alt="Uploaded Image">
+                    </div>
+
+                    <div id="diseaseInfo" style="display: none;">
+                        <div class="disease-info-card" style="position: relative;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; position: relative;">
+                                <div class="disease-name" id="diseaseName" style="flex: 1; padding-right: 140px;"></div>
+                                <button type="button" id="translateBtn" class="btn btn-sm btn-outline-primary" onclick="toggleTranslation()" style="position: absolute; top: 0; right: 0; white-space: nowrap;">
+                                    <i class="fas fa-language"></i> <span id="translateBtnText">नेपाली</span>
+                                </button>
+                            </div>
+                            <div class="disease-detail">
+                                <strong><i class="fas fa-exclamation-triangle"></i> <span id="causeLabel">Cause:</span></strong>
+                                <p id="diseaseCause" style="margin-top: 8px; color: #495057; line-height: 1.8; text-align: justify;"></p>
+                            </div>
+                            <div class="disease-detail">
+                                <strong><i class="fas fa-heart"></i> <span id="treatmentLabel">Treatment:</span></strong>
+                                <p id="diseaseCure" style="margin-top: 8px; color: #495057; line-height: 1.8; text-align: justify;"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="predictions-section mt-4">
+                        <h4 class="mb-4" style="color: #2c3e50; font-weight: 600;">
+                            <i class="fas fa-robot"></i> Model Predictions
+                        </h4>
+                        <div id="predictionsContainer"></div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button type="button" class="btn btn-outline-primary" onclick="resetForm()" style="padding: 12px 30px; font-weight: 600;">
+                            <i class="fas fa-upload"></i> Upload New Image
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Section -->
+    <div id="errorSection" style="display: none;" class="results-section">
+        <div class="container">
+            <div class="error-alert">
+                <h5 style="color: #dc3545; margin-bottom: 15px;">
+                    <i class="fas fa-exclamation-circle"></i> Error
+                </h5>
+                <p id="errorMessage" style="margin: 0; color: #495057;"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notice Bar -->
+    <div class="notice-bar">
+        <div class="container">
+            <div class="notice-bar-content">
+                <button class="notice-btn">
+                    <i class="fas fa-bell"></i> Recent Notices
+                </button>
+                <div class="notice-marquee">
+                    <div class="notice-marquee-content">
+                        <span>New AI Model Update Available</span>
+                        <span>/</span>
+                        <span>Enhanced Disease Detection Accuracy</span>
+                        <span>/</span>
+                        <span>Mobile App Coming Soon</span>
+                        <span>/</span>
+                        <span>New AI Model Update Available</span>
+                        <span>/</span>
+                        <span>Enhanced Disease Detection Accuracy</span>
+                        <span>/</span>
+                        <span>Mobile App Coming Soon</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-leaf"></i> किसान</h5>
+                    <p>Advanced AI-powered plant disease recognition system for agricultural professionals.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="{{ url_for('home') }}">Home</a></li>
+                        {% if user %}
+                        <li><a href="{{ url_for('history') }}">Prediction History</a></li>
+                        {% else %}
+                        <li><a href="{{ url_for('login') }}">Login</a></li>
+                        <li><a href="{{ url_for('register') }}">Register</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Technology</h5>
+                    <p class="small">Powered by TensorFlow, CNN, and Ensemble ML Models</p>
+                </div>
+            </div>
+            <hr style="border-color: #34495e; margin: 30px 0;">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 किसान. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const fileInput = document.getElementById('imageFile');
+        const uploadArea = document.getElementById('uploadArea');
+        const selectedFileDiv = document.getElementById('selectedFile');
+        const fileNameSpan = document.getElementById('fileName');
+        const uploadForm = document.getElementById('uploadForm');
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                handleFileSelect();
+            }
+        });
+        
+        fileInput.addEventListener('change', handleFileSelect);
+        
+        function handleFileSelect(e) {
+            console.log('File selected:', fileInput.files[0]?.name);
+            if (fileInput.files && fileInput.files[0]) {
+                fileNameSpan.textContent = fileInput.files[0].name;
+                selectedFileDiv.classList.add('show');
+                console.log('File indicator shown');
+            } else {
+                fileNameSpan.textContent = '';
+                selectedFileDiv.classList.remove('show');
+                console.log('File indicator hidden');
+            }
+        }
+        
+        // Handle upload area clicks - only for selecting files
+        uploadArea.addEventListener('click', (e) => {
+            const target = e.target;
+            
+            // IMPORTANT: Allow file input label to work naturally
+            // The label's 'for' attribute will handle clicking the file input
+            if (target.closest('label[for="imageFile"]') ||
+                target.closest('.file-input-label') ||
+                target === fileInput) {
+                // Let the browser handle it naturally - don't interfere
+                return;
+            }
+            
+            // Don't trigger if clicking on the analyze button
+            if (target.tagName === 'BUTTON' || 
+                target.closest('button') ||
+                target.closest('.analyze-btn') ||
+                target.closest('#analyzeButton')) {
+                e.stopPropagation();
+                return;
+            }
+            
+            // If clicking on upload area itself (not on file input/label/button), open file picker
+            fileInput.click();
+        });
+        
+        // Handle analyze button click - prevent file picker from opening
+        const analyzeBtn = document.getElementById('analyzeButton');
+        analyzeBtn.addEventListener('click', function(e) {
+            console.log('Analyze button clicked');
+            
+            // CRITICAL: Stop event from reaching upload area handler
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            
+            // If no file selected, prevent form submit and ask user to select file
+            if (!fileInput.files || !fileInput.files[0]) {
+                e.preventDefault();
+                showError('Please select an image file first.');
+                // Don't open file picker automatically - let user click "Choose File"
+                return false;
+            }
+            
+            // File IS selected - form will submit normally
+            // Don't prevent default - let form submit event handle it
+            console.log('File selected:', fileInput.files[0].name, '- Form will submit');
+        }, true); // Capture phase - runs BEFORE other handlers
+        
+        // Prevent double submission
+        let isSubmitting = false;
+        
+        uploadForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Prevent double submission
+            if (isSubmitting) {
+                console.log('Already submitting, please wait...');
+                return;
+            }
+            
+            const formData = new FormData();
+            const submitBtn = document.querySelector('button[type="submit"]');
+            const submitText = document.getElementById('submitText');
+            const loadingText = document.getElementById('loadingText');
+            
+            // Check if file is selected
+            if (!fileInput.files || !fileInput.files[0]) {
+                showError('Please select an image file first.');
+                return;
+            }
+            
+            // Store the file before submission
+            const selectedFile = fileInput.files[0];
+            console.log('Submitting file:', selectedFile.name);
+            
+            formData.append('file', selectedFile);
+            
+            isSubmitting = true;
+            submitBtn.disabled = true;
+            submitText.style.display = 'none';
+            loadingText.style.display = 'inline';
+            
+            setTimeout(() => {
+                const resultsSection = document.getElementById('resultsSection');
+                if (resultsSection) {
+                    resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, 100);
+            
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                if (result.error) {
+                    showError(result.error);
+                } else {
+                    showResults(result);
+                    // Ensure file stays selected after successful submission
+                    if (fileInput.files && fileInput.files[0]) {
+                        fileNameSpan.textContent = fileInput.files[0].name;
+                        selectedFileDiv.classList.add('show');
+                    }
+                }
+                
+            } catch (error) {
+                console.error('Submission error:', error);
+                showError('An error occurred while processing the image. Please try again.');
+            } finally {
+                isSubmitting = false;
+                submitBtn.disabled = false;
+                submitText.style.display = 'inline';
+                loadingText.style.display = 'none';
+            }
+        });
+        
+        function showResults(result) {
+            document.getElementById('errorSection').style.display = 'none';
+            
+            // Hide the "Why Choose किसान?" features section when showing results
+            document.getElementById('featuresSection').style.display = 'none';
+            
+            const resultsSection = document.getElementById('resultsSection');
+            resultsSection.style.display = 'block';
+            
+            setTimeout(() => {
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+            
+            const imagePreview = document.getElementById('imagePreview');
+            
+            if (fileInput.files[0]) {
+                const imageUrl = URL.createObjectURL(fileInput.files[0]);
+                imagePreview.src = imageUrl;
+                imagePreview.style.display = 'block';
+            }
+            
+            // Keep the selected file visible
+            if (fileInput.files[0]) {
+                fileNameSpan.textContent = fileInput.files[0].name;
+                selectedFileDiv.classList.add('show');
+            }
+            
+            console.log('Result:', result);
+            console.log('Disease info:', result.disease_info);
+            
+            if (result.disease_info) {
+                console.log('Displaying disease info:', result.disease_info.name);
+                document.getElementById('diseaseInfo').style.display = 'block';
+                
+                // Store translation data
+                diseaseData = {
+                    name_en: result.disease_info.name || 'Unknown Disease',
+                    name_np: result.disease_info.name_np || result.disease_info.name || 'अज्ञात रोग',
+                    cause_en: result.disease_info.cause || 'Cause information not available',
+                    cure_en: result.disease_info.cure || 'Treatment information not available',
+                    cause_np: result.disease_info.cause_np || result.disease_info.cause || 'कारण जानकारी उपलब्ध छैन',
+                    cure_np: result.disease_info.cure_np || result.disease_info.cure || 'उपचार जानकारी उपलब्ध छैन'
+                };
+                
+                // Set initial language to English (default)
+                currentLanguage = 'en';
+                document.getElementById('diseaseName').textContent = diseaseData.name_en;
+                document.getElementById('diseaseCause').textContent = diseaseData.cause_en;
+                document.getElementById('diseaseCure').textContent = diseaseData.cure_en;
+                document.getElementById('causeLabel').textContent = 'Cause:';
+                document.getElementById('treatmentLabel').textContent = 'Treatment:';
+                document.getElementById('translateBtnText').textContent = 'नेपाली';
+                console.log('Disease info displayed successfully in English');
+            } else {
+                console.log('No disease info found in result');
+                document.getElementById('diseaseInfo').style.display = 'none';
+            }
+            
+            const predictionsContainer = document.getElementById('predictionsContainer');
+            predictionsContainer.innerHTML = '';
+            
+            // Function to translate class names to Nepali
+            function translateClassNameToNepali(className) {
+                const classNameLower = className.toLowerCase();
+                if (classNameLower.includes('tomato')) {
+                    if (classNameLower.includes('early_blight')) return 'टमाटर प्रारम्भिक ब्लाइट';
+                    if (classNameLower.includes('late_blight')) return 'टमाटर ढिलो ब्लाइट';
+                    if (classNameLower.includes('bacterial_spot')) return 'टमाटर जीवाणु ठाउँ';
+                    if (classNameLower.includes('leaf_mold')) return 'टमाटर पात फाइलजस';
+                    if (classNameLower.includes('septoria')) return 'टमाटर सेप्टोरिया पात ठाउँ';
+                    if (classNameLower.includes('spider_mites')) return 'टमाटर माकुरा कीट (दुई-ठाउँ माकुरा)';
+                    if (classNameLower.includes('target_spot')) return 'टमाटर लक्ष्य ठाउँ';
+                    if (classNameLower.includes('yellowleaf') || classNameLower.includes('curl_virus')) return 'टमाटर पहेँलो पात कर्ल भाइरस';
+                    if (classNameLower.includes('mosaic_virus')) return 'टमाटर मोजेक भाइरस';
+                    if (classNameLower.includes('healthy')) return 'टमाटर स्वस्थ';
+                } else if (classNameLower.includes('potato')) {
+                    if (classNameLower.includes('early_blight')) return 'आलु प्रारम्भिक ब्लाइट';
+                    if (classNameLower.includes('late_blight')) return 'आलु ढिलो ब्लाइट';
+                    if (classNameLower.includes('healthy')) return 'आलु स्वस्थ';
+                } else if (classNameLower.includes('pepper')) {
+                    if (classNameLower.includes('bacterial_spot')) return 'खुर्सानी जीवाणु ठाउँ';
+                    if (classNameLower.includes('healthy')) return 'खुर्सानी स्वस्थ';
+                }
+                return className; // Return original if no translation found
+            }
+            
+            // Store predictions data for translation
+            window.predictionsData = [];
+            
+            result.all_predictions.forEach((pred, index) => {
+                const confidencePercent = (pred.confidence * 100).toFixed(1);
+                const confidenceWidth = pred.confidence * 100;
+                
+                let badgeClass = '';
+                const modelName = pred.model.toLowerCase().replace(/_/g, ' ').trim();
+                if (modelName === 'cnn') badgeClass = 'cnn-badge';
+                else if (modelName === 'knn') badgeClass = 'knn-badge';
+                else if (modelName === 'random forest') badgeClass = 'rf-badge';
+                else if (modelName === 'svm') badgeClass = 'svm-badge';
+                
+                // Get both English and Nepali class names
+                const englishClassName = pred.class;
+                const nepaliClassName = translateClassNameToNepali(pred.class);
+                
+                // Store prediction data for translation
+                window.predictionsData.push({
+                    index: index,
+                    english: englishClassName,
+                    nepali: nepaliClassName
+                });
+                
+                const predictionCard = document.createElement('div');
+                predictionCard.className = 'prediction-card';
+                predictionCard.setAttribute('data-index', index);
+                predictionCard.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="model-badge ${badgeClass}">${pred.model}</span>
+                        <span class="text-muted small">#${index + 1} of ${result.all_predictions.length}</span>
+                    </div>
+                    <h5 class="mb-3 prediction-class-name" style="color: #2c3e50; font-weight: 600;" data-english="${englishClassName}" data-nepali="${nepaliClassName}">${englishClassName}</h5>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="flex-grow-1 me-3">
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" style="width: 0%;" data-width="${confidenceWidth}"></div>
+                            </div>
+                        </div>
+                        <span class="fw-bold" style="color: #28a745; font-size: 1.1rem;">${confidencePercent}%</span>
+                    </div>
+                `;
+                
+                predictionsContainer.appendChild(predictionCard);
+                
+                setTimeout(() => {
+                    const fillBar = predictionCard.querySelector('.confidence-fill');
+                    fillBar.style.width = confidenceWidth + '%';
+                }, index * 100);
+            });
+        }
+        
+        // Translation state
+        let currentLanguage = 'en';
+        let diseaseData = {};
+        
+        function toggleTranslation() {
+            if (!diseaseData.cause_en) return;
+            
+            const diseaseNameElement = document.getElementById('diseaseName');
+            const causeElement = document.getElementById('diseaseCause');
+            const cureElement = document.getElementById('diseaseCure');
+            const causeLabel = document.getElementById('causeLabel');
+            const treatmentLabel = document.getElementById('treatmentLabel');
+            const translateBtnText = document.getElementById('translateBtnText');
+            
+            if (currentLanguage === 'np') {
+                // Switch to English
+                diseaseNameElement.textContent = diseaseData.name_en;
+                causeElement.textContent = diseaseData.cause_en;
+                cureElement.textContent = diseaseData.cure_en;
+                causeLabel.textContent = 'Cause:';
+                treatmentLabel.textContent = 'Treatment:';
+                translateBtnText.textContent = 'नेपाली';
+                currentLanguage = 'en';
+                
+                // Update prediction card class names to English
+                const predictionCards = document.querySelectorAll('.prediction-class-name');
+                predictionCards.forEach(card => {
+                    const englishName = card.getAttribute('data-english');
+                    card.textContent = englishName;
+                });
+            } else {
+                // Switch to Nepali
+                diseaseNameElement.textContent = diseaseData.name_np || diseaseData.name_en;
+                causeElement.textContent = diseaseData.cause_np;
+                cureElement.textContent = diseaseData.cure_np;
+                causeLabel.textContent = 'कारण:';
+                treatmentLabel.textContent = 'उपचार:';
+                translateBtnText.textContent = 'English';
+                currentLanguage = 'np';
+                
+                // Update prediction card class names to Nepali
+                const predictionCards = document.querySelectorAll('.prediction-class-name');
+                predictionCards.forEach(card => {
+                    const nepaliName = card.getAttribute('data-nepali');
+                    card.textContent = nepaliName;
+                });
+            }
+        }
+        
+        function showError(message) {
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('errorSection').style.display = 'block';
+            // Replace newlines with <br> for better formatting
+            const formattedMessage = message.replace(/\n/g, '<br>');
+            document.getElementById('errorMessage').innerHTML = formattedMessage;
+        }
+        
+        function resetForm() {
+            console.log('Resetting form...');
+            // Clear file input
+            fileInput.value = '';
+            // Reset the form
+            uploadForm.reset();
+            // Hide selected file indicator
+            selectedFileDiv.classList.remove('show');
+            fileNameSpan.textContent = '';
+            // Hide results
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('errorSection').style.display = 'none';
+            // Show the "Why Choose किसान?" features section again
+            document.getElementById('featuresSection').style.display = 'block';
+            // Reset submission flag
+            isSubmitting = false;
+            // Scroll back to upload section
+            setTimeout(() => {
+                document.querySelector('.upload-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+    </script>
 </body>
 </html>

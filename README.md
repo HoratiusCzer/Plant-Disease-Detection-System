@@ -1,57 +1,76 @@
-# Plant-Disease-Recognition-System
-Plant Disease Recognition System
+# Plant Disease Recognition System
 
-# Model Setup Instructions
+A Flask-based web application that uses machine learning to identify plant diseases from uploaded images.
 
-To use this project, you need to download a pre-trained model from the given Google Drive link and place it in the `models` directory. Follow the steps below to set it up correctly:
+## Features
 
-## Steps to Download and Place the Model
+- Upload plant leaf images
+- AI-powered disease recognition
+- Detailed disease information including causes and cures
+- Modern, responsive web interface
 
-1. **Download the Model**
-   - Click [here](https://drive.google.com/file/d/1Ond7UzrNOfdAXWedjlZr2sDXYU6MRBuj/view?usp=sharing) to open the Google Drive link.
-   - Click the **Download** button to save the file to your local system.
+## Requirements
 
-2. **Create the Models Folder**
-   - Navigate to the root directory of this project.
-   - Create a folder named `models` if it does not already exist.
-     ```bash
-     mkdir models
-     ```
+- Python 3.8 or higher
+- TensorFlow 2.13.0
+- Flask 2.3.3
+- Other dependencies listed in requirements.txt
 
-3. **Place the Model in the Folder**
-   - Move the downloaded file into the `models` directory.
-     ```bash
-     mv /path/to/downloaded/model models/
-     ```
-     Replace `/path/to/downloaded/model` with the actual path where you downloaded the file.
+## Installation
 
-4. **Verify the Setup**
-   - Ensure that the model file is correctly placed in the `models` directory by listing the folder's contents:
-     ```bash
-     ls models
-     ```
-     You should see the downloaded model file in the output.
+1. Clone or download this repository
+2. Navigate to the project directory
+3. Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Running the Application
+
+1. Make sure you have all the required files:
+   - `app.py` - Main Flask application
+   - `models/plant_disease_recog_model_pwp.keras` - Trained model
+   - `plant_disease.json` - Disease information database
+   - All static files and templates
+
+2. Run the application:
+
+```bash
+python app.py
+```
+
+3. Open your web browser and go to: `http://localhost:5000`
 
 ## Usage
 
-1. **Specify the Model File Location**
-   - Open the `app.py` file in a text editor.
-   - Locate line 8, which contains the following code:
-     ```python
-     tf.keras.models.load_model("")
-     ```
-   - Update the empty string with the relative path to the model file. For example:
-     ```python
-     tf.keras.models.load_model("models/your_model_file.keras")
-     ```
-     Replace `your_model_file.keras` with the actual name of the model file you downloaded.
+1. Upload an image of a plant leaf (PNG or JPEG format)
+2. The system will analyze the image and provide:
+   - Disease name
+   - Cause of the disease
+   - Recommended cure/treatment
 
-2. **Run the Server**
-   - Open a terminal and navigate to the root directory of this project.
-   - Run the following command to start the server:
-     ```bash
-     python app.py
-     ```
+## Project Structure
 
-3. **Access the Application**
-   - Once the server is running, follow the instructions displayed in the terminal to access the application in your web browser.
+```
+Plant-Disease-Recognition-System/
+├── app.py                 # Main Flask application
+├── models/                # Trained ML model
+├── plant_disease.json     # Disease information database
+├── static/                # CSS, JS, and image files
+├── templates/             # HTML templates
+├── uploadimages/          # Uploaded images storage
+└── requirements.txt       # Python dependencies
+```
+
+## Troubleshooting
+
+- If the model fails to load, check that the model file exists in the `models/` directory
+- Ensure all static files are in their correct directories
+- Check that the `plant_disease.json` file is present and readable
+
+## Notes
+
+- The application automatically creates the `uploadimages/` directory if it doesn't exist
+- Uploaded images are stored temporarily with unique names
+- The system supports 38 different plant disease categories

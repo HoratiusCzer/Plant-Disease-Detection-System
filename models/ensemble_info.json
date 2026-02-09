@@ -1,0 +1,14 @@
+{
+  "model_type": "Ensemble ML (CNN Features + Traditional ML)",
+  "algorithms": [
+    "KNN",
+    "Random Forest",
+    "SVM"
+  ],
+  "feature_extractor": "CNN Feature Extraction",
+  "input_shape": [
+    160,
+    160
+  ],
+  "num_classes": 15
+}
